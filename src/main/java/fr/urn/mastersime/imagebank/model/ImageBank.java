@@ -13,6 +13,21 @@ public class ImageBank {
         this.categories = new ArrayList<>();
     }
 
+    // Ajoute une catégorie à la banque d'images
+    public void addCategory(ImageCategory category) {
+        categories.add(category);
+    }
+
+    // Recherche une catégorie à partir de son nom
+    public ImageCategory getCategory(String name) {
+        for (ImageCategory category : categories) {
+            if (category.getName().equalsIgnoreCase(name)) {
+                return category;
+            }
+        }
+        return null;
+    }
+
     // Récupère 50 images aléatoires parmi toutes les catégories
     public List<Image> getRandomImages() {
 
