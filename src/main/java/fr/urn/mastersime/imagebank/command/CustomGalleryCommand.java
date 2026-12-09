@@ -12,10 +12,23 @@ public class CustomGalleryCommand extends Command {
         String category = request.getParameter("category");
         String numberParameter = request.getParameter("number");
 
+        // Afficher le formulaire
+        if ("select".equals(request.getParameter("page"))
+                || category == null
+                || numberParameter == null) {
+
+            request.setAttribute(
+                    "categories",
+                    galleryService.getCategories());
+
+            return "/WEB-INF/views/custom.jsp";
+        }
+
+        // Traiter le formulaire envoyé
         try {
             int number = Integer.parseInt(numberParameter);
 
-            if (category == null || category.isBlank() || number <= 0) {
+            if (category.isBlank() || number <= 0) {
                 request.setAttribute("error", "Les paramètres sont invalides.");
                 return "/WEB-INF/views/error.jsp";
             }

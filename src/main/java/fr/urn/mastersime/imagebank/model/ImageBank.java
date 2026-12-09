@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
 public class ImageBank {
 
     private List<ImageCategory> categories;
@@ -12,6 +15,7 @@ public class ImageBank {
         this.categories = new ArrayList<>();
     }
 
+    // Gestion des catégories d'images
     public List<ImageCategory> getCategories() {
         return categories;
     }

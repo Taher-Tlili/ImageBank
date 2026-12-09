@@ -6,27 +6,35 @@
 <head>
     <meta charset="UTF-8">
     <title>Galerie d'images - ImageBank</title>
+    <style>
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .gallery img {
+            height: 150px;
+        }
+    </style>
 </head>
 <body>
 
-    <h1>Galerie d'images</h1>
-
     <p>
-        <a href="${pageContext.request.contextPath}/?page=select">
-            Créer une galerie personnalisée
-        </a>
+        <a href="${pageContext.request.contextPath}/">Aléatoire</a>
+        |
+        <a href="${pageContext.request.contextPath}/?page=select">Personnalisé</a>
     </p>
 
+    <h1>Galerie d'images</h1>
+
     <!-- Affichage des images récupérées par la commande -->
-    <div>
+    <div class="gallery">
         <c:forEach var="image" items="${requestScope.images}">
-            <div>
-                <img
-                    src="${pageContext.request.contextPath}${image.path}"
-                    alt="${image.name}"
-                    style="max-width: 250px; margin: 10px;">
-                <p>${image.name}</p>
-            </div>
+            <a href="${pageContext.request.contextPath}${image.url}">
+                <img src="${pageContext.request.contextPath}${image.url}"
+                     alt="${image.name}">
+            </a>
         </c:forEach>
     </div>
 

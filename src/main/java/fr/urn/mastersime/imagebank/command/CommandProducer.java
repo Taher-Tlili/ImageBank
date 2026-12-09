@@ -4,16 +4,16 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.inject.Produces;
 import jakarta.servlet.http.HttpServletRequest;
 
-import fr.urn.mastersime.imagebank.command.Command;
-import fr.urn.mastersime.imagebank.command.RandomGalleryCommand;
-import fr.urn.mastersime.imagebank.command.CustomGalleryCommand;
-
 @RequestScoped
 public class CommandProducer {
 
+    // @RequestScoped sur la méthode : la commande est choisie à chaque requête
     @Produces
+    @RequestScoped
     @SelectedCommand
-    public Command produceCommand(HttpServletRequest request, RandomGalleryCommand randomCommand,
+    public Command produceCommand(
+            HttpServletRequest request,
+            RandomGalleryCommand randomCommand,
             CustomGalleryCommand customCommand) {
 
         if ("select".equals(request.getParameter("page"))
